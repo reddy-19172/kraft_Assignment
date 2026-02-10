@@ -1,25 +1,15 @@
-import logo from './logo.svg';
-import './App.css';
+const express = require("express");
+const userRoutes = require("./modules/user/routes/user.routes");
+const meetingRoutes = require("./modules/meeting/routes/meeting.routes");
+const errorHandler = require("./middlewares/errorHandler");
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+const app = express();
 
-export default App;
+app.use(express.json());
+
+app.use("/users", userRoutes);
+app.use("/meetings", meetingRoutes);
+
+app.use(errorHandler);
+
+module.exports = app;
